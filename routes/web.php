@@ -7,6 +7,7 @@ use App\Http\Middleware\IsAdmin;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\ApiKeyController;
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('/', [TrackController::class, 'index'])->name('tracks.index');
@@ -26,6 +27,14 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
             Route::put('{track}', [TrackController::class, 'update'])->name('update');
             Route::delete('{track}', [TrackController::class, 'destroy'])->name('destroy');
         });
-    });
+    }); 
+});
+
+Route::prefix('api-keys')->name('api-keys.')->group(function () {
+    Route::get('/', [ApiKeyController::class, 'index'])->name('index');
+    Route::post('/', [ApiKeyController::class, 'store'])->name('store');
+    Route::get('{apiKey}/edit', [ApiKeyController::class, 'edit'])->name('edit');
+    Route::put('{apiKey}', [ApiKeyController::class, 'update'])->name('update');
+    Route::delete('{apiKey}', [ApiKeyController::class, 'destroy'])->name('destroy');
 });
 
