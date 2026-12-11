@@ -46,6 +46,7 @@
                     >Logout</Link>
                     <!-- Si la route actuelle est api-keys, le lien est en blanc, sinon en gris (juste du front) -->
                     <Link
+                        v-if="$page.props.auth.user"
                         :href="route('api-keys.index')"
                         class="rounded-md px-3 py-2 text-sm font-medium"
                         :class="[route().current().includes('api-keys.') ? 'text-white' : 'text-gray-500']" 

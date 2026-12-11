@@ -5,8 +5,9 @@
         </template>
 
         <template #action>
-            <input v-model="search" type="search" name="search" id="search">
+            <input v-model="search" type="search" name="search" id="search" placeholder="⌕ Rechercher...">
             <Link
+                v-if="$page.props.isAdmin"
                 :href="route('tracks.create')"
                 class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
             >

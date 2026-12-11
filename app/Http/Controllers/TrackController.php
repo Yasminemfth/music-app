@@ -28,8 +28,8 @@ class TrackController extends Controller
         $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'artist' => ['required', 'string', 'min:2', 'max:255'],
-            'music' => ['required', 'file', 'mimes:mp3,wav', 'max:1000'],
-            'image' => ['required', 'file', 'image', 'max:1000'],
+            'music' => ['required', 'file', 'mimes:mp3,wav', 'max:5000'],
+            'image' => ['required', 'file', 'image', 'max:5000'],
         ]);
 
         $uuid = 'trk-' . Str::uuid();

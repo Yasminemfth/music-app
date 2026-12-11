@@ -6,7 +6,7 @@
 
         <template #content>
         <!-- on affiche une seule fois, juste après la création -->
-        <div v-if="$page.props.plainKey" class="mb-6 p-4 bg-yellow-100 border border-yellow-400 rounded">
+        <div v-if="$page.props.plainKey" class="mb-6 p-4 bg-red-100 border border-yellow-400 rounded">
             <p class="font-bold mb-2">Copiez votre clé maintenant, vous ne pourrez plus la revoir :</p>
             <code class="break-all">{{ $page.props.plainKey }}</code>
         </div>

@@ -22,7 +22,7 @@ class CheckApiKey
         abort_if(! $key, 401, 'Clé API manquante');
                 
         //regarder si la clké existe bien dans la bdd
-        $apiKey = ApiKey::where('key', $key)->first();
+        $apiKey = ApiKey::where('key', hash('sha256', $key))->first();
 
         //clé inconnue =erreur 401
         abort_if(! $apiKey, 401, 'Clé API invalide');

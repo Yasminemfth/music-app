@@ -28,13 +28,14 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
             Route::delete('{track}', [TrackController::class, 'destroy'])->name('destroy');
         });
     }); 
+    
+    Route::prefix('api-keys')->name('api-keys.')->group(function () {
+        Route::get('/', [ApiKeyController::class, 'index'])->name('index');
+        Route::post('/', [ApiKeyController::class, 'store'])->name('store');
+        Route::get('{apiKey}/edit', [ApiKeyController::class, 'edit'])->name('edit');
+        Route::put('{apiKey}', [ApiKeyController::class, 'update'])->name('update');
+        Route::delete('{apiKey}', [ApiKeyController::class, 'destroy'])->name('destroy');
+    });
 });
 
-Route::prefix('api-keys')->name('api-keys.')->group(function () {
-    Route::get('/', [ApiKeyController::class, 'index'])->name('index');
-    Route::post('/', [ApiKeyController::class, 'store'])->name('store');
-    Route::get('{apiKey}/edit', [ApiKeyController::class, 'edit'])->name('edit');
-    Route::put('{apiKey}', [ApiKeyController::class, 'update'])->name('update');
-    Route::delete('{apiKey}', [ApiKeyController::class, 'destroy'])->name('destroy');
-});
 
