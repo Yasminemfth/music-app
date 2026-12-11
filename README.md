@@ -1,6 +1,7 @@
 # 🎶 Music App 🎶
 
 Application musicale réalisée en cours à l'IIM avec Laravel 13, Jetstream, Inertia et Vue 3.
+
 Projet de base : [dépôt du prof](https://github.com/AntoineDrsl/cours-iim-07-12-2026), complété avec le TD Clé API.
 
 ## Installation
