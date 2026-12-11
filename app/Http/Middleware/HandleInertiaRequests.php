@@ -38,6 +38,9 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'isAdmin' => $request->user()?->admin,
+            'plainKey' => function () use ($request) {
+                return $request->session()->get('plainKey');
+            },
         ];
     }
 }

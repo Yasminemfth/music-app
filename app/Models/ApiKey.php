@@ -20,6 +20,10 @@ class ApiKey extends Model
         'name',
         'key',
     ];
+    //proteger la clé pour qu'elle ne soit jamais renvoyer dans le navigateur une fois que c'est copier coller 
+    protected $hidden = [
+        'key',
+    ];
 
     public function user(): BelongsTo
     {
