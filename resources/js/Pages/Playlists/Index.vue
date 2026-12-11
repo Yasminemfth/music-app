@@ -19,6 +19,7 @@
                 :key="playlist.uuid"
             >
                 {{ playlist.title }} -
+                {{ playlist.tracks_count }} musiques -
                 <Link
                     :href="route('playlists.edit', { playlist: playlist })"
                 >

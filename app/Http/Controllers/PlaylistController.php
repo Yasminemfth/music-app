@@ -18,7 +18,7 @@ class PlaylistController extends Controller
     public function index()
     {
         $user = request()->user();
-        $playlists = $user->playlists;
+        $playlists = $user->playlists()->withCount('tracks')->get();
 
         // $playlists = $user->playlists()->where('id', '>', 10)->get();
         // $rockPlaylist = $user->playlists()->where('title', 'Rock')->first();
