@@ -32,6 +32,11 @@
                         class="rounded-md px-3 py-2 text-sm font-medium text-white"
                     >Login</Link>
                     <Link
+                        v-if="! $page.props.auth.user"
+                        :href="route('register')"
+                        class="rounded-md px-3 py-2 text-sm font-medium text-white"
+                    >Register</Link>
+                    <Link
                         v-else
                         :href="route('logout')"
                         class="rounded-md px-3 py-2 text-sm font-medium text-white"
